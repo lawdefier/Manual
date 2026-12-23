@@ -1,0 +1,48 @@
+% --- 1. FACTS ---
+parent(john, mary).
+parent(john, tom).
+parent(mary, anna).
+parent(mary, peter).   % Added so anna has a sibling to backtrack over
+
+male(john).
+male(tom).
+male(peter).
+female(mary).
+female(anna).
+
+% --- 2. RULES ---
+father(X, Y) :- parent(X, Y), male(X).
+
+grandparent(X, Z) :- parent(X, Y), parent(Y, Z).
+
+% Sibling rule: X and Y share a parent P, and X is not the same person as Y
+sibling(X, Y) :- 
+    parent(P, X), 
+    parent(P, Y), 
+    X \= Y.
+
+
+% Recursive Ancestor Rule
+ancestor(X, Y) :- 
+    parent(X, Y).
+ancestor(X, Y) :- 
+    parent(X, Z), 
+    ancestor(Z, Y).
+
+
+% Factorial: N!
+factorial(0, 1) :- !.
+factorial(N, Result) :-
+    N > 0,
+    N1 is N - 1,
+    factorial(N1, SubResult),
+    Result is N * SubResult.
+
+% Power: Base ^ Exp
+power(_, 0, 1) :- !.
+power(Base, Exp, Result) :-
+    Exp > 0,
+    E1 is Exp - 1,
+    power(Base, E1, Sub),
+    Result is Base * Sub.
+
